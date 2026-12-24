@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "nextjs",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "nextjs",
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    }
+  ]
+}

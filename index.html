@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Topenk Party 19</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dariku, Untukmu, Untuk Kalian. Sinopsis, tim produksi, jadwal, dan lokasi pementasan Topenk Party 19.">
+<meta name="theme-color" content="#07040c">
+<link rel="icon" href="img/ikon.png">
+<link rel="preload" as="image" href="img/logo-topenk.webp">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(font/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(font/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@property --r{syntax:"<percentage>";inherits:false;initial-value:0%}
+:root{color-scheme:only dark;--bg:#07040c;--ink:#f7f0fb;--ungu:#8a4fc4;--lilac:#d9b3ea;--bintang:#f6f0a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+#latar{position:fixed;z-index:-1;inset:0 0 auto;height:135vh;background:url(img/latar.webp) center/cover;will-change:transform}
+h1,h2,.besar{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;font-variation-settings:"opsz" 11;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,6vw,54px)}
+p,figure{margin:0}
+section,footer{max-width:1120px;margin:auto;padding:72px 22px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--bintang);outline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:1px solid var(--lilac);border-radius:99px;font-weight:600;text-decoration:none;transition:background .3s,color .3s}
+a.btn:hover{background:var(--lilac);color:var(--bg)}
+.btn.off{border-style:dashed;color:var(--lilac);font-weight:500}
+
+/* Animasi scroll: fokus perlahan, seperti lampu panggung yang menyala */
+.js .m{opacity:0;filter:blur(10px);transform:translateY(18px);transition:opacity 1s ease,filter 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n,0)*110ms)}
+.js .m.lihat{opacity:1;filter:none;transform:none}
+/* Garis kilau di atas judul section, diambil dari kilau bintang di logo */
+.kilau{height:1px;margin-bottom:36px;background:linear-gradient(90deg,var(--bintang),var(--ungu) 30%,transparent);transform-origin:0 0;transition:transform 1.5s cubic-bezier(.2,.7,.2,1)}
+.js .kilau{transform:scaleX(0)}.js .kilau.lihat{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .m,.js .kilau{opacity:1;filter:none;transform:none}}
+</style>
+</head>
+<body>
+<div id="latar" aria-hidden="true"></div>
+<main>
+
+<!-- ============ LOGO PEMBUKA ============ -->
+<style>
+#buka{overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4svh;padding-block:24px 32px}
+#logo{position:relative;height:min(64svh,112vw);aspect-ratio:2723/3498}
+#logo img{width:100%;height:100%;display:block}
+#star{position:absolute;left:52.2%;top:31.3%;width:0;height:0;pointer-events:none;opacity:0}
+#star::before,#star::after{content:"";position:absolute;background:radial-gradient(closest-side,#fff,var(--bintang) 18%,transparent);border-radius:50%}
+#star::before{width:340px;height:5px;left:-170px;top:-2.5px}
+#star::after{width:5px;height:260px;left:-2.5px;top:-130px}
+#star i{position:absolute;width:150px;height:150px;left:-75px;top:-75px;background:radial-gradient(closest-side,#fff,#f6f0a866 22%,#8a4fc455 50%,transparent)}
+.mitra{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(100%,460px)}
+.mitra>*{display:grid;justify-items:center;align-content:end;gap:8px;text-decoration:none;text-align:center;font-size:clamp(13px,4vw,15px)}
+.mitra img{height:48px;max-width:100%;object-fit:contain}
+.mitra span{text-decoration:underline;text-decoration-color:var(--ungu);text-underline-offset:5px}
+
+.js #logo img{-webkit-mask-image:radial-gradient(circle at 52.2% 31.3%,#000 var(--r),transparent calc(var(--r) + 28%));mask-image:radial-gradient(circle at 52.2% 31.3%,#000 var(--r),transparent calc(var(--r) + 28%));--r:-28%}
+.js .mitra,.js #latar{opacity:0}
+.js.mulai #star{animation:nyala 2.6s ease both,kelip 6s 5s ease-in-out infinite}
+.js.mulai #logo img{animation:cahaya 2s .75s cubic-bezier(.45,0,.3,1) forwards}
+.js.mulai #latar{animation:muncul 2.4s 1.1s ease forwards}
+.js.mulai .mitra{animation:muncul 1.2s 2.3s ease forwards}
+@keyframes nyala{0%{opacity:0;transform:scale(.05) rotate(-35deg)}30%{opacity:1;transform:scale(1)}45%{opacity:1;transform:scale(.85)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes kelip{0%,60%,100%{opacity:0;transform:scale(.4)}80%{opacity:.75;transform:scale(.75)}}
+@keyframes cahaya{to{--r:130%}}
+@keyframes muncul{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.js #logo img{-webkit-mask:none;mask:none}.js .mitra,.js #latar{opacity:1}}
+</style>
+<section id="buka">
+  <div id="logo"><img src="img/logo-topenk.webp" alt="Topenk Party XIX" width="1080" height="1387"><div id="star" aria-hidden="true"><i></i></div></div>
+  <div class="mitra" id="mitra"></div>
+</section>
+
+<!-- ============ JUDUL, SINOPSIS ============ -->
+<style>
+#judul{padding-block:14vh}
+h1{font-variation-settings:"opsz" 20;font-size:clamp(46px,13.2vw,148px);line-height:1;letter-spacing:-.02em}
+h1 span{display:block}
+h1 span:nth-child(2){margin-left:.55em}h1 span:nth-child(3){margin-left:1.1em}
+#judul p{margin-top:32px;font-size:19px;color:var(--lilac)}
+#sinopsis .g{display:grid;gap:28px}
+#isi{display:grid;gap:26px;font-size:18px;max-width:62ch}
+#isi .besar{font-size:clamp(30px,5vw,46px);color:var(--lilac);padding-block:22px}
+@media(max-width:560px){h1{font-size:13vw}h1 span:nth-child(2){margin-left:.35em}h1 span:nth-child(3){margin-left:.7em}}
+@media(min-width:800px){#sinopsis .g{grid-template-columns:1fr 2fr}#isi{font-size:19px}}
+</style>
+<section id="judul"><h1 id="h1"></h1><p class="m">Pertunjukan musikal dari Teater Topenk</p></section>
+<section id="sinopsis"><div class="kilau"></div><div class="g"><h2 class="m">Sinopsis</h2><div id="isi"></div></div></section>
+
+<!-- ============ TIM PRODUKSI, PELATIH ============ -->
+<style>
+.orang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px;margin-top:36px}
+.foto{aspect-ratio:4/5;border-radius:4px;overflow:hidden;display:grid;place-items:center;background:url(img/latar.webp) var(--x,20%) var(--y,40%)/330%,#170a28;box-shadow:inset 0 0 0 1px #d9b3ea33}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto b{font:400 clamp(72px,19vw,130px)/1 "Bodoni Moda",serif;font-variation-settings:"opsz" 20;color:var(--lilac)}
+.orang figcaption{margin-top:14px;line-height:1.4}
+.orang strong{display:block;font-weight:600;font-size:18px;line-height:1.3;margin-bottom:4px}
+.orang span{color:var(--lilac);font-size:16px}
+@media(min-width:760px){#gtim{grid-template-columns:repeat(4,minmax(0,1fr))}#gpel{grid-template-columns:repeat(3,minmax(0,1fr))}.foto b{font-size:110px}}
+@media(max-width:759px){#gpel{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#gpel strong{font-size:16px}#gpel span{font-size:14px}#gpel .foto b{font-size:56px}}
+</style>
+<section id="tim"><div class="kilau"></div><h2 class="m">Tim produksi</h2><div class="orang" id="gtim"></div></section>
+<section id="pelatih"><div class="kilau"></div><h2 class="m">Pelatih</h2><div class="orang" id="gpel"></div></section>
+
+<!-- ============ SPONSOR ============ -->
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}
+.nav{display:flex;gap:8px;flex:none}
+.nav button{width:46px;height:46px;border:1px solid var(--lilac);border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s}
+.nav button:hover{background:var(--lilac);color:var(--bg)}
+.nav path{fill:none;stroke:currentColor;stroke-width:2}
+#rel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none;margin:0;padding:3px}
+#rel::-webkit-scrollbar{display:none}
+#rel li{flex:0 0 min(70vw,290px);scroll-snap-align:start}
+#rel li>*{display:grid;place-items:center;height:160px;padding:18px;background:#fff;border-radius:4px}
+#rel img{max-width:100%;max-height:124px;object-fit:contain}
+</style>
+<section id="sponsor"><div class="kilau"></div>
+  <div class="top"><h2 class="m">Didukung oleh</h2>
+    <div class="nav"><button id="prev" aria-label="Sponsor sebelumnya"><svg width="20" height="20" aria-hidden="true"><path d="M13 3L6 10L13 17"/></svg></button><button id="next" aria-label="Sponsor berikutnya"><svg width="20" height="20" aria-hidden="true"><path d="M7 3L14 10L7 17"/></svg></button></div>
+  </div>
+  <ul id="rel" class="m" tabindex="0" aria-label="Daftar sponsor"></ul>
+</section>
+
+<!-- ============ JADWAL, LOKASI ============ -->
+<style>
+#lokasi .g{display:grid;gap:32px}
+dl{margin:0 0 28px}
+dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid #d9b3ea40}
+dt{color:var(--lilac)}
+dd{margin:0;font-variation-settings:"opsz" 11;font:500 25px/1.3 "Bodoni Moda",serif}
+@media(max-width:520px){#maps{width:100%}}
+@media(min-width:800px){#lokasi .g{grid-template-columns:1fr 1.4fr}}
+footer{display:grid;gap:22px;justify-items:center;text-align:center;padding-block:56px 64px}
+footer img{width:150px;height:auto}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px}
+footer nav>*{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-underline-offset:5px}
+footer p{color:var(--lilac);font-size:15px}
+</style>
+<section id="lokasi"><div class="kilau"></div><div class="g">
+  <h2 class="m">Jadwal dan lokasi</h2>
+  <div class="m"><dl id="jadwal"></dl><div id="peta"></div></div>
+</div></section>
+</main>
+
+<footer>
+  <img src="img/logo-topenk.webp" alt="" loading="lazy" width="1080" height="1387">
+  <nav id="sosmed" aria-label="Media sosial Teater Topenk"></nav>
+  <p>© 2026 Teater Topenk</p>
+</footer>
+
+<script>
+/* ====================================================================
+   DATA WEBSITE: cukup ubah bagian ini.
+   - Gambar: taruh di folder img, lalu tulis contohnya "img/galang.jpg"
+   - Link: tulis lengkap dengan https://
+   - Dibiarkan "" berarti belum ada
+   ==================================================================== */
+const DATA = {
+  judul: ["Dariku,", "Untukmu,", "Untuk Kalian"],
+  /* Kalimat yang diawali tanda * tampil besar */
+  sinopsis: [
+    "Di sebuah taman di atas bukit Los Angeles, pada sore yang biasa saja, Lucas dan Mia mengikat sebuah janji dengan kelingking: membuat pertunjukan yang tidak hanya ditonton, tetapi bisa dimasuki siapa saja. Mimpi itu terdengar terlalu besar untuk dua perantau dengan tabungan seadanya. Tapi ada Diego, sahabat yang selalu muncul di saat paling tidak tepat, ada kafe kecil milik Bli Tut tempat mereka berkumpul, dan ada janji yang tidak boleh dilanggar.",
+    "*Lalu satu malam mengubah segalanya.",
+    "Berbulan-bulan kemudian, Lucas berdiri sendirian di atas panggung dan berkata bahwa malam ini adalah malam terakhirnya. Mengapa? Siapa yang ia tunggu? Dan apa yang sebenarnya ia bayar dengan pertunjukan ini?",
+    "Dariku, Untukmu, Untuk Kalian adalah pertunjukan musikal tentang mimpi, persahabatan, dan satu kata yang sering kita ucapkan tanpa sadar harganya."
+  ],
+  mitra: [
+    { nama: "Rimaaproduction", gambar: "img/logo-rimaa.webp",   teks: "Dengarkan di Spotify", link: "https://open.spotify.com/artist/4jzHvIynBJPvpJGoPxYRkw" },
+    { nama: "Nattama",         gambar: "img/logo-nattama.webp", teks: "Lihat di Instagram",   link: "https://www.instagram.com/nattama.vsl" }
+  ],
+  tim: [
+    { nama: "Galang Prabu Hanindrio",         panggilan: "Galang", peran: "Sutradara",         foto: "" },
+    { nama: "Kadek Mutiara Cinta",            panggilan: "Cinta",  peran: "Astrada 1",         foto: "" },
+    { nama: "Kadek Daneshwaree Regina Putri", panggilan: "Regina", peran: "Astrada 2",         foto: "" },
+    { nama: "Ngakan Putu Rama Satya Ananta",  panggilan: "Rama",   peran: "Pimpinan produksi", foto: "" }
+  ],
+  pelatih: [
+    { nama: "Satya Janardana", panggilan: "Iyonk",  peran: "Script writer",   foto: "" },
+    { nama: "God'em Prananja", panggilan: "Goddem", peran: "Koreografer",     foto: "" },
+    { nama: "Doyok",           panggilan: "Doyok",  peran: "Property master", foto: "" }
+  ],
+  sponsor: [
+    { nama: "BKS LPD Provinsi Bali",  gambar: "img/sponsor-bks-lpd.webp",              link: "" },
+    { nama: "Bali Luggage Service",   gambar: "img/sponsor-bali-luggage-service.webp", link: "" },
+    { nama: "Fisioterapi & Massage",  gambar: "img/sponsor-fisioterapi-massage.webp",  link: "" },
+    { nama: "Avocado Resto",          gambar: "img/sponsor-avocado-resto.webp",        link: "" },
+    { nama: "Purnama Emas",           gambar: "img/sponsor-purnama-emas.webp",         link: "" }
+  ],
+  jadwal: [
+    ["Tanggal", "Menyusul"],
+    ["Jam",     "Menyusul"],
+    ["Tempat",  "Gedung Alaya"]
+  ],
+  maps: "",
+  sosmed: [
+    { teks: "Instagram", link: "" },
+    { teks: "TikTok",    link: "" },
+    { teks: "YouTube",   link: "" }
+  ]
+};
+/* ================= Di bawah ini tidak perlu diubah ================= */
+{
+const $ = i => document.getElementById(i), akar = document.documentElement;
+const e = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const luar = l => `href="${e(l)}" target="_blank" rel="noopener"`;
+const isi = (i, a, f) => $(i).innerHTML = a.map(f).join("");
+const orang = (o, i) => `<figure class="m" style="--n:${i}"><div class="foto" style="--x:${(i * 37 + 12) % 100}%;--y:${(i * 23 + 18) % 80}%">${o.foto ? `<img src="${e(o.foto)}" alt="${e(o.nama)}" loading="lazy">` : `<b aria-hidden="true">${e(o.panggilan[0])}</b>`}</div><figcaption><strong>${e(o.nama)}${o.panggilan !== o.nama ? ` (${e(o.panggilan)})` : ""}</strong><span>${e(o.peran)}</span></figcaption></figure>`;
+
+isi("h1", DATA.judul, (t, i) => `<span class="m" style="--n:${i * 3}">${e(t)} </span>`);
+isi("isi", DATA.sinopsis, t => t[0] === "*" ? `<p class="m besar">${e(t.slice(1))}</p>` : `<p class="m">${e(t)}</p>`);
+isi("mitra", DATA.mitra, o => `<a ${luar(o.link)}><img src="${e(o.gambar)}" alt="${e(o.nama)}"><span>${e(o.teks)}</span></a>`);
+isi("gtim", DATA.tim, orang);
+isi("gpel", DATA.pelatih, orang);
+isi("rel", DATA.sponsor, o => { const d = `<img src="${e(o.gambar)}" alt="${e(o.nama)}">`; return `<li>${o.link ? `<a ${luar(o.link)}>${d}</a>` : `<div>${d}</div>`}</li>`; });
+isi("jadwal", DATA.jadwal, ([a, b]) => `<div><dt>${e(a)}</dt><dd>${e(b)}</dd></div>`);
+$("peta").innerHTML = DATA.maps ? `<a class="btn" id="maps" ${luar(DATA.maps)}>Buka di Google Maps</a>` : `<span class="btn off" id="maps">Titik Google Maps menyusul</span>`;
+isi("sosmed", DATA.sosmed, o => o.link ? `<a ${luar(o.link)}>${e(o.teks)}</a>` : `<span>${e(o.teks)}</span>`);
+
+/* Pembuka: mulai setelah logo selesai dimuat, paling lama 4 detik */
+const mulai = () => akar.classList.add("mulai");
+document.querySelector("#logo img").decode().then(mulai, mulai);
+setTimeout(mulai, 4000);
+
+/* Animasi saat scroll */
+const diam = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const mata = new IntersectionObserver(a => a.forEach(x => { if (x.isIntersecting) { x.target.classList.add("lihat"); mata.unobserve(x.target); } }), { rootMargin: "0px 0px -10% 0px" });
+document.querySelectorAll(".m,.kilau").forEach(x => mata.observe(x));
+let antre = false;
+const latar = () => { antre = false; const max = akar.scrollHeight - innerHeight; $("latar").style.transform = `translate3d(0,${-(max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0) * 25}%,0)`; };
+if (!diam) addEventListener("scroll", () => { if (!antre) { antre = true; requestAnimationFrame(latar); } }, { passive: true });
+
+/* Carousel sponsor: jalan sendiri, berhenti begitu disentuh */
+const rel = $("rel");
+const geser = n => {
+  const w = rel.firstElementChild.offsetWidth + 14, max = rel.scrollWidth - rel.clientWidth;
+  let x = rel.scrollLeft + n * w;
+  if (n > 0 && rel.scrollLeft >= max - 4) x = 0;
+  if (n < 0 && rel.scrollLeft <= 4) x = max;
+  rel.scrollTo({ left: x, behavior: diam ? "auto" : "smooth" });
+};
+let tampak = false;
+const lihatRel = new IntersectionObserver(a => tampak = a[0].isIntersecting);
+lihatRel.observe(rel);
+const auto = diam ? 0 : setInterval(() => { if (tampak && !document.hidden) geser(1); }, 3500);
+for (const v of ["pointerdown", "pointerenter", "focusin", "keydown"]) $("sponsor").addEventListener(v, () => clearInterval(auto));
+$("prev").onclick = () => geser(-1);
+$("next").onclick = () => geser(1);
+rel.onkeydown = v => { const n = { ArrowLeft: -1, ArrowRight: 1 }[v.key]; if (n) { v.preventDefault(); geser(n); } };
+}
+</script>
+</body>
+</html>

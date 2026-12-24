@@ -1,0 +1,193 @@
+@property --r { syntax: "<percentage>"; inherits: false; initial-value: 0% }
+
+:root {
+  color-scheme: only dark;
+  --bg: #07040c;
+  --ink: #f7f0fb;
+  --ungu: #8a4fc4;
+  --lilac: #d9b3ea;
+  --bintang: #f6f0a8;
+  --serif: var(--font-bodoni), Didot, Georgia, serif;
+  --sans: var(--font-instrument), system-ui, sans-serif;
+}
+
+/* ============ DASAR ============ */
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); overflow-x: clip }
+#latar { position: fixed; z-index: -1; inset: 0 0 auto; height: 135vh; background: url(/img/latar.webp) center/cover; will-change: transform }
+h1, h2, .besar { font-family: var(--serif); font-weight: 500; font-variation-settings: "opsz" 11; line-height: 1.08; margin: 0; text-wrap: balance }
+h2 { font-size: clamp(34px, 6vw, 54px) }
+p, figure { margin: 0 }
+section, footer { max-width: 1120px; margin: auto; padding: 72px 22px }
+a { color: inherit }
+a[href], button { cursor: pointer }
+:focus-visible { outline: 2px solid var(--bintang); outline-offset: 5px }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 26px; border: 1px solid var(--lilac); border-radius: 99px; font-weight: 600; text-decoration: none; transition: background .3s, color .3s }
+a.btn:hover { background: var(--lilac); color: var(--bg) }
+a.btn:active { background: var(--bintang); color: var(--bg) }
+.btn.off { border-style: dashed; color: var(--lilac); font-weight: 500 }
+
+/* Animasi scroll: fokus perlahan, seperti lampu panggung yang menyala */
+.js .m { opacity: 0; filter: blur(10px); transform: translateY(18px); transition: opacity 1s ease, filter 1s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--n, 0) * 110ms) }
+.js .m.lihat { opacity: 1; filter: none; transform: none }
+
+/* Garis kilau di atas judul section, diambil dari kilau bintang di logo */
+.kilau { height: 1px; margin-bottom: 36px; background: linear-gradient(90deg, var(--bintang), var(--ungu) 30%, transparent); transform-origin: 0 0; transition: transform 1.5s cubic-bezier(.2, .7, .2, 1) }
+.js .kilau { transform: scaleX(0) }
+.js .kilau.lihat { transform: none }
+
+/* ============ NAVBAR ============ */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+.bar { position: fixed; z-index: 10; inset: 0 0 auto; border-bottom: 1px solid transparent; transition: background .3s, border-color .3s }
+.bar.gelap { background: var(--bg); border-color: #d9b3ea33 }
+.js .bar { opacity: 0 }
+.js.mulai .bar { animation: muncul 1.2s 2.3s ease forwards }
+.bar-isi { display: flex; align-items: center; gap: 12px; max-width: 1120px; height: 64px; margin: auto; padding: 0 22px }
+.bar a { text-decoration: none }
+.merek { margin-right: auto; display: flex; align-items: center; min-height: 44px; font: 500 21px/1 var(--serif); transition: opacity .4s, visibility .4s, color .3s }
+.js .merek:not(.tampak) { opacity: 0; visibility: hidden }
+.bar-tombol { display: grid; align-content: center; justify-items: end; gap: 6px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; transition: color .3s }
+.bar-tombol span { width: 26px; height: 2px; background: currentColor; transition: transform .3s, opacity .2s }
+/* Saat menu terbuka, tiga garis menjadi tanda silang */
+.bar-tombol[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg) }
+.bar-tombol[aria-expanded="true"] span:nth-child(2) { opacity: 0 }
+.bar-tombol[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg) }
+.musik { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; transition: color .3s }
+.musik path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.musik .badan { fill: currentColor }
+.musik:hover { color: var(--lilac) }
+.musik:active { color: var(--bintang) }
+#menu a { position: relative; display: flex; align-items: center; transition: color .3s }
+.merek:hover, .bar-tombol:hover, #menu a:hover { color: var(--lilac) }
+.merek:active, .bar-tombol:active, #menu a:active { color: var(--bintang) }
+/* Penanda bagian yang sedang dibaca: garis kilau yang sama dengan judul section */
+#menu a::after { content: ""; position: absolute; inset: auto 0 8px; height: 2px; background: linear-gradient(90deg, var(--bintang), var(--ungu)); transform: scaleX(0); transform-origin: 0 0; transition: transform .4s cubic-bezier(.2, .7, .2, 1) }
+#menu a[aria-current]::after { transform: none }
+@media (min-width: 760px) {
+  .bar-tombol { display: none }
+  #menu { display: flex; gap: 30px }
+  #menu a { min-height: 44px; font-size: 16px; font-weight: 500 }
+}
+@media (max-width: 759px) {
+  #menu { position: fixed; inset: 64px 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 28px 22px; overflow-y: auto; background: var(--bg); visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s }
+  #menu.buka { visibility: visible; opacity: 1 }
+  #menu a { min-height: 60px; font: 500 36px/1.1 var(--serif) }
+}
+
+/* ============ LOGO PEMBUKA ============ */
+#buka { overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4svh; padding-block: 72px 32px }
+#logo { position: relative; height: min(64svh, 112vw); aspect-ratio: 2723/3498 }
+#logo img { width: 100%; height: 100%; display: block }
+#star { position: absolute; left: 52.2%; top: 31.3%; width: 0; height: 0; pointer-events: none; opacity: 0 }
+#star::before, #star::after { content: ""; position: absolute; background: radial-gradient(closest-side, #fff, var(--bintang) 18%, transparent); border-radius: 50% }
+#star::before { width: 340px; height: 5px; left: -170px; top: -2.5px }
+#star::after { width: 5px; height: 260px; left: -2.5px; top: -130px }
+#star i { position: absolute; width: 150px; height: 150px; left: -75px; top: -75px; background: radial-gradient(closest-side, #fff, #f6f0a866 22%, #8a4fc455 50%, transparent) }
+
+.mitra { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(100%, 460px) }
+.mitra a { display: grid; justify-items: center; align-content: end; gap: 8px; text-decoration: none; text-align: center; font-size: clamp(13px, 4vw, 15px) }
+.mitra img { width: auto; height: 48px; max-width: 100%; object-fit: contain }
+.mitra span { text-decoration: underline; text-decoration-color: var(--ungu); text-underline-offset: 5px }
+.mitra a:hover span { text-decoration-color: var(--bintang) }
+.mitra a:active span { color: var(--bintang) }
+
+/* Bintang menyala sekali, lalu cahayanya membuka logo */
+.js #logo img { --r: -28%; mask-image: radial-gradient(circle at 52.2% 31.3%, #000 var(--r), transparent calc(var(--r) + 28%)) }
+.js .mitra, .js #latar { opacity: 0 }
+.js.mulai #star { animation: nyala 2.6s ease both }
+.js.mulai #logo img { animation: cahaya 2s .75s cubic-bezier(.45, 0, .3, 1) forwards }
+.js.mulai #latar { animation: muncul 2.4s 1.1s ease forwards }
+.js.mulai .mitra { animation: muncul 1.2s 2.3s ease forwards }
+@keyframes nyala {
+  0% { opacity: 0; transform: scale(.05) rotate(-35deg) }
+  30% { opacity: 1; transform: scale(1) }
+  45% { opacity: 1; transform: scale(.85) }
+  100% { opacity: 0; transform: scale(1.5) }
+}
+@keyframes cahaya { to { --r: 130% } }
+@keyframes muncul { to { opacity: 1 } }
+
+/* ============ JUDUL, SINOPSIS ============ */
+#judul { padding-block: 14vh }
+h1 { font-variation-settings: "opsz" 20; font-size: clamp(46px, 13.2vw, 148px); line-height: 1; letter-spacing: -.02em }
+h1 span { display: block }
+h1 span:nth-child(2) { margin-left: .55em }
+h1 span:nth-child(3) { margin-left: 1.1em }
+#judul p { margin-top: 32px; font-size: 19px; color: var(--lilac) }
+#sinopsis .g { display: grid; gap: 28px }
+.isi { display: grid; gap: 26px; font-size: 18px; max-width: 62ch }
+.isi .besar { font-size: clamp(30px, 5vw, 46px); color: var(--lilac); padding-block: 22px }
+@media (max-width: 560px) {
+  h1 { font-size: 13vw }
+  h1 span:nth-child(2) { margin-left: .35em }
+  h1 span:nth-child(3) { margin-left: .7em }
+}
+@media (min-width: 800px) {
+  #sinopsis .g { grid-template-columns: 1fr 2fr }
+  .isi { font-size: 19px }
+}
+
+/* ============ TIM PRODUKSI, PELATIH ============ */
+.orang { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 36px }
+.foto { position: relative; aspect-ratio: 4/5; border-radius: 4px; overflow: hidden; display: grid; place-items: center; background: url(/img/latar.webp) var(--x, 20%) var(--y, 40%)/330%, #170a28; box-shadow: inset 0 0 0 1px #d9b3ea33 }
+.foto img { object-fit: cover }
+.foto b { font: 400 clamp(72px, 19vw, 130px)/1 var(--serif); font-variation-settings: "opsz" 20; color: var(--lilac) }
+.orang figcaption { margin-top: 14px; line-height: 1.4 }
+.orang strong { display: block; font-weight: 600; font-size: 18px; line-height: 1.3; margin-bottom: 4px }
+.orang span { color: var(--lilac); font-size: 16px }
+@media (min-width: 760px) {
+  .orang.empat { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .orang.tiga { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .foto b { font-size: 110px }
+}
+@media (max-width: 759px) {
+  .orang.tiga { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+  .tiga strong { font-size: 16px }
+  .tiga span { font-size: 14px }
+  .tiga .foto b { font-size: 56px }
+}
+
+/* ============ SPONSOR ============ */
+#sponsor h2 { margin-bottom: 32px }
+.rel { overflow-x: auto; touch-action: pan-y; user-select: none; cursor: grab }
+.rel:active { cursor: grabbing }
+.js .rel { overflow: clip }
+.jalur { position: relative; display: flex; width: max-content; will-change: transform }
+.jalur ul { display: flex; flex: none; gap: 14px; list-style: none; margin: 0; padding: 0 14px 0 0 }
+.rel li { flex: none; width: min(70vw, 290px) }
+.rel li > * { display: grid; place-items: center; height: 160px; padding: 18px; background: #fff; border-radius: 4px }
+.rel img { width: auto; height: auto; max-width: 100%; max-height: 124px; object-fit: contain }
+
+/* ============ JADWAL, LOKASI ============ */
+#lokasi .g { display: grid; gap: 32px }
+dl { margin: 0 0 28px }
+dl div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid #d9b3ea40 }
+dt { color: var(--lilac) }
+dd { margin: 0; font: 500 25px/1.3 var(--serif) }
+@media (max-width: 520px) { #lokasi .btn { width: 100% } }
+@media (min-width: 800px) { #lokasi .g { grid-template-columns: 1fr 1.4fr } }
+
+.peta { position: relative; display: grid; place-items: center; aspect-ratio: 1; margin-bottom: 16px; border-radius: 4px; overflow: hidden; background: #170a28; color: var(--lilac) }
+.peta iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
+@media (min-width: 560px) { .peta { aspect-ratio: 16/9 } }
+
+/* ============ FOOTER ============ */
+footer { display: grid; gap: 22px; justify-items: center; text-align: center; padding-block: 56px 64px }
+footer img { width: 150px; height: auto }
+.sosmed { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; list-style: none; margin: 0; padding: 0 }
+.sosmed li > * { display: grid; justify-items: center; align-content: start; gap: 8px; width: 92px; padding: 10px 0; font-size: 15px; line-height: 1.3; text-decoration: none }
+.sosmed svg { fill: currentColor; transition: transform .3s }
+.sosmed a { font-weight: 600; transition: color .3s }
+.sosmed a:hover { color: var(--bintang) }
+.sosmed a:hover svg { transform: translateY(-3px) }
+.sosmed a:active { color: var(--lilac) }
+.sosmed li > span { color: var(--lilac) }
+.sosmed small { margin-top: -6px; font-size: 13px }
+footer p { color: var(--lilac); font-size: 15px }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  .js .m, .js .kilau, .js .mitra, .js .bar, .js #latar { opacity: 1; filter: none; transform: none }
+  .js #logo img { mask: none }
+}
