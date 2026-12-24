@@ -30,7 +30,7 @@ export default function Tirai() {
           style={{ "--u": `${a.u}vmax`, "--p": `${a.p}deg`, "--arah": a.arah, "--balik": i % 2 ? -1 : 1, "--o": a.o, "--n": i, left: `${a.x}%`, top: `${a.y}%` } as CSSProperties}
         />
       ))}
-      <span className="petunjuk">Pencet bintang untuk mulai bermimpi</span>
+      <span className="petunjuk">Sentuh bintang untuk mulai bermimpi</span>
     </button>
   );
 }
