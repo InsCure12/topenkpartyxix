@@ -51,8 +51,8 @@ export const mitra: Mitra[] = [
   {
     nama: "Rimaaproduction",
     gambar: "/img/logo-rimaa.webp",
-    lebar: 700,
-    tinggi: 271,
+    lebar: 900,
+    tinggi: 255,
     teks: "Dengarkan di Spotify",
     link: "https://open.spotify.com/artist/4jzHvIynBJPvpJGoPxYRkw",
   },

@@ -7,6 +7,7 @@ import LogoPembuka from "@/components/LogoPembuka";
 import Muncul from "@/components/Muncul";
 import Navbar from "@/components/Navbar";
 import SponsorCarousel from "@/components/SponsorCarousel";
+import Tirai from "@/components/Tirai";
 import {
   jadwal,
   judul,
@@ -24,6 +25,7 @@ import {
 export default function Halaman() {
   return (
     <>
+      <Tirai />
       <Latar />
       <Navbar />
       <main>

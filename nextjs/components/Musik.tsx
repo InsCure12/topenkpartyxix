@@ -23,6 +23,7 @@ export default function Musik({ src }: { src: string }) {
     const a = audio.current;
     if (!a) return;
     a.volume = 0.6;
+    setBunyi(!a.paused); // bisa sudah menyala dari ketukan pada tirai
     selaraskan();
     const saatSentuh = (v: Event) => {
       if (tombol.current?.contains(v.target as Node)) return; // tombol musik mengatur sendiri
