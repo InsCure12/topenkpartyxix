@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Gambar from "@/components/Gambar";
 import { useEffect, useRef, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import type { Sponsor } from "@/lib/data";
 import { useGerakMinim } from "@/lib/gerak";
@@ -112,7 +112,7 @@ export default function SponsorCarousel({ sponsor }: { sponsor: Sponsor[] }) {
           // Salinan hanya untuk menyambung putaran, jadi disembunyikan dari pembaca layar
           <ul key={s} aria-hidden={s > 0 || undefined}>
             {sponsor.map((o) => {
-              const logo = <Image src={o.gambar} alt={o.nama} width={o.lebar} height={o.tinggi} loading="eager" fetchPriority="low" draggable={false} />;
+              const logo = <Gambar src={o.gambar} alt={o.nama} width={o.lebar} height={o.tinggi} loading="eager" fetchPriority="low" draggable={false} />;
               return (
                 <li key={o.nama}>
                   {o.link ? (

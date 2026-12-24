@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Gambar from "@/components/Gambar";
 import DaftarOrang from "@/components/DaftarOrang";
 import DaftarSosmed from "@/components/DaftarSosmed";
 import Kilau from "@/components/Kilau";
@@ -20,7 +20,7 @@ export default function Halaman() {
           <div className="mitra">
             {mitra.map((o) => (
               <a key={o.nama} href={o.link} target="_blank" rel="noopener">
-                <Image src={o.gambar} alt={o.nama} width={o.lebar} height={o.tinggi} loading="eager" />
+                <Gambar src={o.gambar} alt={o.nama} width={o.lebar} height={o.tinggi} loading="eager" />
                 <span>{o.teks}</span>
               </a>
             ))}
@@ -109,7 +109,7 @@ export default function Halaman() {
 
       <footer>
         {/* eager: berkasnya sama dengan logo pembuka, jadi sudah terunduh */}
-        <Image src="/img/logo-topenk.webp" alt="" width={1080} height={1387} loading="eager" />
+        <Gambar src="/img/logo-topenk.webp" alt="" width={1080} height={1387} loading="eager" />
         <DaftarSosmed sosmed={sosmed} />
         <p>© 2026 Teater Topenk</p>
         <p>Website Oleh</p>

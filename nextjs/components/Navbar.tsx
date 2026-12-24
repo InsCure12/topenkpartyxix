@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Musik from "@/components/Musik";
+import { alamat } from "@/lib/alamat";
 import { musik } from "@/lib/data";
 
 /* id harus sama dengan id section di app/page.tsx */
@@ -84,7 +85,7 @@ export default function Navbar() {
     >
       <div className="bar-isi">
         <a className={`merek ${lewatLogo ? "tampak" : ""}`} href="#buka" onClick={() => setBuka(false)}>Topenk Party XIX</a>
-        {musik && <Musik src={musik} />}
+        {musik && <Musik src={alamat(musik)} />}
         <button ref={tombol} type="button" className="bar-tombol" aria-label={buka ? "Tutup menu" : "Buka menu"} aria-expanded={buka} aria-controls="menu" onClick={() => setBuka(!buka)}>
           <span aria-hidden="true" />
           <span aria-hidden="true" />
