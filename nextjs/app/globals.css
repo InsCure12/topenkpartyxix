@@ -114,7 +114,7 @@ h1 { font-variation-settings: "opsz" 20; font-size: clamp(46px, 13.2vw, 148px); 
 h1 span { display: block }
 h1 span:nth-child(2) { margin-left: .55em }
 h1 span:nth-child(3) { margin-left: 1.1em }
-#judul p { margin-top: 32px; font-size: 19px; color: var(--lilac) }
+#judul p { margin-top: 32px; font-size: 19px; color: var(--lilac); text-align: center }
 #sinopsis .g { display: grid; gap: 28px }
 .isi { display: grid; gap: 26px; font-size: 18px; max-width: 62ch }
 .isi .besar { font-size: clamp(30px, 5vw, 46px); color: var(--lilac); padding-block: 22px }
@@ -150,21 +150,23 @@ h1 span:nth-child(3) { margin-left: 1.1em }
 
 /* ============ SPONSOR ============ */
 #sponsor h2 { margin-bottom: 32px }
-.rel { overflow-x: auto; touch-action: pan-y; user-select: none; cursor: grab }
+/* Lebar kartu dihitung dari lebar bingkai supaya selalu 4 logo yang terlihat */
+.rel { --sela: 8px; container-type: inline-size; overflow-x: auto; touch-action: pan-y; user-select: none; cursor: grab }
 .rel:active { cursor: grabbing }
 .js .rel { overflow: clip }
 .jalur { position: relative; display: flex; width: max-content; will-change: transform }
-.jalur ul { display: flex; flex: none; gap: 14px; list-style: none; margin: 0; padding: 0 14px 0 0 }
-.rel li { flex: none; width: min(70vw, 290px) }
-.rel li > * { display: grid; place-items: center; height: 160px; padding: 18px; background: #fff; border-radius: 4px }
-.rel img { width: auto; height: auto; max-width: 100%; max-height: 124px; object-fit: contain }
+.jalur ul { display: flex; flex: none; gap: var(--sela); list-style: none; margin: 0; padding: 0 var(--sela) 0 0 }
+.rel li { flex: none; width: calc((100cqw - 3 * var(--sela)) / 4) }
+.rel li > * { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 3/2; padding: 7%; background: #fff; border-radius: 4px }
+.rel img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain }
+@media (min-width: 760px) { .rel { --sela: 14px } }
 
 /* ============ JADWAL, LOKASI ============ */
 #lokasi .g { display: grid; gap: 32px }
 dl { margin: 0 0 28px }
 dl div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid #d9b3ea40 }
 dt { color: var(--lilac) }
-dd { margin: 0; font: 500 25px/1.3 var(--serif) }
+dd { margin: 0; font: 500 19px/1.3 var(--serif) }
 @media (max-width: 520px) { #lokasi .btn { width: 100% } }
 @media (min-width: 800px) { #lokasi .g { grid-template-columns: 1fr 1.4fr } }
 

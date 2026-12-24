@@ -7,7 +7,19 @@ import LogoPembuka from "@/components/LogoPembuka";
 import Muncul from "@/components/Muncul";
 import Navbar from "@/components/Navbar";
 import SponsorCarousel from "@/components/SponsorCarousel";
-import { jadwal, judul, kostum, maps, mitra, pelatih, petaSemat, sinopsis, sosmed, sponsor, tim } from "@/lib/data";
+import {
+  jadwal,
+  judul,
+  kostum,
+  maps,
+  mitra,
+  pelatih,
+  petaSemat,
+  sinopsis,
+  sosmed,
+  sponsor,
+  tim,
+} from "@/lib/data";
 
 export default function Halaman() {
   return (
@@ -20,7 +32,13 @@ export default function Halaman() {
           <div className="mitra">
             {mitra.map((o) => (
               <a key={o.nama} href={o.link} target="_blank" rel="noopener">
-                <Gambar src={o.gambar} alt={o.nama} width={o.lebar} height={o.tinggi} loading="eager" />
+                <Gambar
+                  src={o.gambar}
+                  alt={o.nama}
+                  width={o.lebar}
+                  height={o.tinggi}
+                  loading="eager"
+                />
                 <span>{o.teks}</span>
               </a>
             ))}
@@ -43,9 +61,13 @@ export default function Halaman() {
             <div className="isi">
               {sinopsis.map((t) =>
                 t.startsWith("*") ? (
-                  <Muncul key={t} as="p" className="besar">{t.slice(1)}</Muncul>
+                  <Muncul key={t} as="p" className="besar">
+                    {t.slice(1)}
+                  </Muncul>
                 ) : (
-                  <Muncul key={t} as="p">{t}</Muncul>
+                  <Muncul key={t} as="p">
+                    {t}
+                  </Muncul>
                 ),
               )}
             </div>
@@ -60,7 +82,7 @@ export default function Halaman() {
 
         <section id="kostum">
           <Kilau />
-          <Muncul as="h2">Sie Kostum</Muncul>
+          <Muncul as="h2">Kostum</Muncul>
           <DaftarOrang orang={kostum} className="empat" />
         </section>
 
@@ -94,11 +116,21 @@ export default function Halaman() {
               {petaSemat && (
                 <div className="peta">
                   <p>Memuat peta</p>
-                  <iframe src={petaSemat} title="Peta lokasi Dharma Negara Alaya, Denpasar" width={600} height={600} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+                  <iframe
+                    src={petaSemat}
+                    title="Peta lokasi Dharma Negara Alaya, Denpasar"
+                    width={600}
+                    height={600}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
                 </div>
               )}
               {maps ? (
-                <a className="btn" href={maps} target="_blank" rel="noopener">Buka di Google Maps</a>
+                <a className="btn" href={maps} target="_blank" rel="noopener">
+                  Buka di Google Maps
+                </a>
               ) : (
                 <span className="btn off">Titik Google Maps menyusul</span>
               )}
@@ -109,10 +141,16 @@ export default function Halaman() {
 
       <footer>
         {/* eager: berkasnya sama dengan logo pembuka, jadi sudah terunduh */}
-        <Gambar src="/img/logo-topenk.webp" alt="" width={1080} height={1387} loading="eager" />
+        <Gambar
+          src="/img/logo-topenk.webp"
+          alt=""
+          width={1080}
+          height={1387}
+          loading="eager"
+        />
         <DaftarSosmed sosmed={sosmed} />
         <p>© 2026 Teater Topenk</p>
-        <p>Website Oleh</p>
+        <p>Website Oleh Dualism.Dev</p>
       </footer>
     </>
   );

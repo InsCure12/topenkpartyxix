@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   // Ekspor statis tidak punya server pengolah gambar; semua gambar sudah webp
   images: { unoptimized: true },
+  // Saat `npm run dev`, izinkan HP di Wi-Fi yang sama membuka lewat IP laptop (mis. 192.168.0.111:3000).
+  // Tanpa ini Next.js memblokir file JavaScript untuk alamat selain localhost, jadi halaman tampak kosong.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "*.local"],
 };
 
 export default nextConfig;
