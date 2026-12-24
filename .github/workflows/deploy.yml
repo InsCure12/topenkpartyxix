@@ -1,10 +1,10 @@
-# Membangun Next.js di folder nextjs, lalu menampilkannya di GitHub Pages setiap ada push ke main.
-# Syarat: Settings > Pages > Source diatur ke "GitHub Actions".
+# Membangun Next.js di folder nextjs, lalu menampilkannya di GitHub Pages.
+# Saat ini hanya jalan bila dipicu manual; website memakai folder docs (npm run build:docs).
+# Untuk otomatis lagi: tambahkan "push: { branches: [main] }" di bawah "on:", lalu atur
+# Settings > Pages > Source ke "GitHub Actions".
 name: Deploy ke GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
