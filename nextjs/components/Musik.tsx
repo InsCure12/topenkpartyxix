@@ -28,10 +28,20 @@ export default function Musik({ src }: { src: string }) {
       if (tombol.current?.contains(v.target as Node)) return; // tombol musik mengatur sendiri
       if (a.paused && mau.current) selaraskan();
     };
+    // Refresh dari tombol browser memblokir suara lagi. Lewat F5 atau Ctrl+R halaman dimuat ulang
+    // dari skrip, sehingga izin suara dari tombol yang ditekan terbawa dan lagu mulai dari awal.
+    const saatRefresh = (v: KeyboardEvent) => {
+      const tekanR = (v.ctrlKey || v.metaKey) && v.key.toLowerCase() === "r";
+      if (!mau.current || v.shiftKey || v.altKey || !(tekanR || (v.key === "F5" && !v.ctrlKey))) return;
+      v.preventDefault();
+      if (!v.repeat) location.reload();
+    };
+    addEventListener("keydown", saatRefresh);
     const pemicu = ["pointerdown", "touchend", "click", "keydown"];
     for (const p of pemicu) addEventListener(p, saatSentuh, { passive: true });
     document.addEventListener("visibilitychange", selaraskan);
     return () => {
+      removeEventListener("keydown", saatRefresh);
       for (const p of pemicu) removeEventListener(p, saatSentuh);
       document.removeEventListener("visibilitychange", selaraskan);
       a.pause();
